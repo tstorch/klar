@@ -9,6 +9,12 @@ plugins:
           options:
             show_source: false
             docstring_style: google
+            group_by_category: true
+            members_order: alphabetical
+            filters:
+              - "!^_"
+            inherited_members: false
+            show_if_no_docstring: false
 nav:
   - Home: index.md
   - Configuration: configuration.md
