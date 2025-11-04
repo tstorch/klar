@@ -1,15 +1,15 @@
 [build-system]
-requires = ["setuptools>=64", "wheel"]
+requires = ["setuptools>=64", "wheel", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "event-sourcing"
-version = "0.1.0"
 description = "Lightweight event sourcing components"
 readme = "README.md"
 authors = [{ name = "Your Name" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
+dynamic = ["version"]
 keywords = ["event-sourcing", "cqrs", "events", "ddd"]
 classifiers = [
 	"Development Status :: 3 - Alpha",
@@ -39,6 +39,9 @@ dev = [
 	"ruff>=0.5",
 	"pyright>=1.1.380",
 	"pre-commit>=3.7",
+    "build>=1.2",
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.5",
 ]
 
 [tool.setuptools]
@@ -51,6 +54,11 @@ exclude = ["tests*"]
 
 [tool.setuptools.package-data]
 event_sourcing = ["py.typed"]
+
+[tool.setuptools_scm]
+fallback_version = "0.0.0"
+version_scheme = "guess-next-dev"
+local_scheme = "node-and-date"
 
 [tool.pytest.ini_options]
 addopts = "-q --cov=event_sourcing --cov-report=term-missing"

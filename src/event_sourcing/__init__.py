@@ -8,6 +8,7 @@ from .monitoring import monitor
 from .read_models import CsvReadModel, JsonReadModel
 from .repository import Repository
 from .sagas import Saga, SagaStep
+from .logging_config import configure_logging
 from .server import run_server
 from .snapshot import SnapshotStore
 from .upcaster import Upcaster
@@ -32,4 +33,6 @@ __all__ = [
     "run_server",
     "Saga",
     "SagaStep",
+    "configure_logging",
+
 ]

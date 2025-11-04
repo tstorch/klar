@@ -74,8 +74,49 @@ make example
 make coverage
 ```
 
+## Versionierung und Release
+
+Dieses Projekt nutzt setuptools-scm für versionsbasierte Releases aus Git-Tags.
+
+- Versionen werden automatisch aus Tags ermittelt (z. B. `v0.2.0`).
+- Release-Workflow publiziert Pakete:
+  - Tags beginnend mit `test-` -> TestPyPI
+  - Tags beginnend mit `v` -> PyPI
+
+Vorbereitung:
+
+1) Lege in den Repository-Secrets folgende Tokens an:
+   - `TEST_PYPI_API_TOKEN`
+   - `PYPI_API_TOKEN`
+
+2) Erzeuge ein Tag und pushe es:
+
+```bash
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+Für TestPyPI:
+
+```bash
+git tag test-0.2.0
+git push origin test-0.2.0
+```
+
 ## Hinweise
 
 - Die Root-Dateien bleiben als Wrapper oder werden schrittweise abgebaut.
 - Für IDE-Importe ggf. den src-Pfad als Quellenordner konfigurieren.
 - Pre-commit Hooks: Optional mit `pre-commit install` aktivieren, um Lint/Format lokal zu erzwingen.
+
+## Doku (MkDocs)
+
+Die Projekt-Doku (mkdocs + Material) liegt im Ordner `docs/` und wird via GitHub Pages veröffentlicht.
+
+Lokal bauen/servieren:
+
+```bash
+mkdocs serve
+```
+
+Deployment erfolgt automatisch durch den Workflow `.github/workflows/docs.yml` bei Push auf `main`.
