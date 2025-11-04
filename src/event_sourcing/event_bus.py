@@ -1,11 +1,13 @@
 import threading
-from queue import Queue, Empty
-from typing import Callable, List, Any
+from collections.abc import Callable
+from queue import Empty, Queue
+from typing import Any
+
 
 class EventBus:
     def __init__(self):
-        self.subscribers: List[Callable[[Any], None]] = []
-        self.queue: "Queue[Any]" = Queue()
+        self.subscribers: list[Callable[[Any], None]] = []
+        self.queue: Queue[Any] = Queue()
         self.running = False
         self.thread = threading.Thread(target=self._dispatcher, daemon=True)
 

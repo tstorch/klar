@@ -1,11 +1,13 @@
-import os
 import configparser
+import os
 import threading
 import time
-from typing import Callable, Optional, Any
+from collections.abc import Callable
+from typing import Any
+
 
 class ConfigLoader:
-    def __init__(self, filepath: str, on_reload: Optional[Callable[[], None]] = None):
+    def __init__(self, filepath: str, on_reload: Callable[[], None] | None = None):
         self.filepath = filepath
         self.on_reload = on_reload
         self.config = configparser.ConfigParser()
@@ -26,7 +28,7 @@ class ConfigLoader:
         except FileNotFoundError:
             return 0.0
 
-    def get(self, section: str, option: str, fallback: Optional[Any] = None) -> Optional[Any]:
+    def get(self, section: str, option: str, fallback: Any | None = None) -> Any | None:
         with self._lock:
             if self.config.has_option(section, option):
                 return self.config.get(section, option)

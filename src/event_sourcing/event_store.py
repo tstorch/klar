@@ -1,7 +1,8 @@
 import os
 from threading import Lock
-from typing import List
+
 from .event import Event
+
 
 class EventStore:
     def __init__(self, filepath: str):
@@ -11,17 +12,17 @@ class EventStore:
             # create empty file if missing
             open(self.filepath, 'w', encoding='utf-8').close()
 
-    def append(self, events: List[Event]) -> None:
+    def append(self, events: list[Event]) -> None:
         with self.lock:
             with open(self.filepath, 'a', encoding='utf-8') as f:
                 for event in events:
                     f.write(event.serialize() + "\n")
 
-    def read_all(self) -> List[Event]:
-        events: List[Event] = []
+    def read_all(self) -> list[Event]:
+        events: list[Event] = []
         with self.lock:
             try:
-                with open(self.filepath, 'r', encoding='utf-8') as f:
+                with open(self.filepath, encoding='utf-8') as f:
                     for line in f:
                         line = line.strip()
                         if line:

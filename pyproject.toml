@@ -50,8 +50,13 @@ known-first-party = ["event_sourcing"]
 
 [tool.pyright]
 pythonVersion = "3.10"
-typeCheckingMode = "basic"
+typeCheckingMode = "strict"
 useLibraryCodeForTypes = true
 reportMissingTypeStubs = false
-reportUnknownMemberType = false
-reportUnknownVariableType = false
+reportUnknownMemberType = true
+reportUnknownVariableType = true
+reportUnknownParameterType = true
+reportUnknownArgumentType = true
+reportUnknownLambdaType = true
+reportUntypedFunctionDecorator = true
+reportPrivateUsage = false

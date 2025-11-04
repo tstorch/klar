@@ -1,6 +1,7 @@
 import logging
 import time
-from typing import Callable, TypeVar, Any, cast
+from collections.abc import Callable
+from typing import Any, TypeVar, cast
 
 F = TypeVar("F", bound=Callable[..., Any])
 

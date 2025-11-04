@@ -1,7 +1,7 @@
-from typing import Dict, List
+
 
 class AuthorizationService:
-    def __init__(self, user_roles: Dict[str, List[str]]):
+    def __init__(self, user_roles: dict[str, list[str]]):
         self.user_roles = user_roles
 
     def check_permission(self, user: str, action: str) -> bool:

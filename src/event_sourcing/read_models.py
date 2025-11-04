@@ -1,8 +1,10 @@
-import json
 import csv
+import json
 import os
+from collections.abc import Callable
 from threading import Lock
-from typing import Optional, List, Dict, Callable, Any
+from typing import Any
+
 
 class JsonReadModel:
     def __init__(self, filepath: str):
@@ -11,10 +13,10 @@ class JsonReadModel:
         if not os.path.exists(filepath):
             open(filepath, "w").close()
 
-    def update(self, aggregate_id: str, state: Dict[str, Any]) -> None:
+    def update(self, aggregate_id: str, state: dict[str, Any]) -> None:
         with self.file_lock:
-            data: Dict[str, Dict[str, Any]] = {}
-            with open(self.filepath, "r", encoding="utf-8") as f:
+            data: dict[str, dict[str, Any]] = {}
+            with open(self.filepath, encoding="utf-8") as f:
                 for line in f:
                     if line.strip():
                         obj = json.loads(line)
@@ -22,26 +24,27 @@ class JsonReadModel:
             data[aggregate_id] = state
             with open(self.filepath, "w", encoding="utf-8") as f:
                 for aid, st in data.items():
-                    f.write(json.dumps({"aggregate_id": aid, "state": st}, ensure_ascii=False) + "\n")
+                    line_obj = {"aggregate_id": aid, "state": st}
+                    f.write(json.dumps(line_obj, ensure_ascii=False) + "\n")
 
-    def query(self, aggregate_id: str) -> Optional[Dict[str, Any]]:
+    def query(self, aggregate_id: str) -> dict[str, Any] | None:
         with self.file_lock:
             if not os.path.exists(self.filepath):
                 return None
-            with open(self.filepath, "r", encoding="utf-8") as f:
+            with open(self.filepath, encoding="utf-8") as f:
                 for line in f:
                     obj = json.loads(line.strip())
                     if obj["aggregate_id"] == aggregate_id:
                         return obj["state"]
         return None
 
-    def query_filtered(self, filter_func: Optional[Callable[[Dict[str, Any]], bool]] = None,
-                       limit: int = 10, offset: int = 0) -> List[Dict[str, Any]]:
-        results: List[Dict[str, Any]] = []
+    def query_filtered(self, filter_func: Callable[[dict[str, Any]], bool] | None = None,
+                       limit: int = 10, offset: int = 0) -> list[dict[str, Any]]:
+        results: list[dict[str, Any]] = []
         with self.file_lock:
             if not os.path.exists(self.filepath):
                 return results
-            with open(self.filepath, "r", encoding="utf-8") as f:
+            with open(self.filepath, encoding="utf-8") as f:
                 for line in f:
                     obj = json.loads(line.strip())
                     if filter_func is None or filter_func(obj["state"]):
@@ -49,7 +52,7 @@ class JsonReadModel:
             return results[offset:offset+limit]
 
 class CsvReadModel:
-    def __init__(self, filepath: str, columns: List[str], key_column: str):
+    def __init__(self, filepath: str, columns: list[str], key_column: str):
         self.filepath = filepath
         self.columns = columns
         self.key_column = key_column
@@ -59,11 +62,11 @@ class CsvReadModel:
                 writer = csv.DictWriter(f, fieldnames=columns)
                 writer.writeheader()
 
-    def update(self, aggregate_id: str, state: Dict[str, Any]) -> None:
+    def update(self, aggregate_id: str, state: dict[str, Any]) -> None:
         with self.lock:
-            rows: Dict[str, Dict[str, str]] = {}
+            rows: dict[str, dict[str, str]] = {}
             if os.path.exists(self.filepath):
-                with open(self.filepath, "r", newline="", encoding="utf-8") as f:
+                with open(self.filepath, newline="", encoding="utf-8") as f:
                     reader = csv.DictReader(f)
                     for row in reader:
                         rows[row[self.key_column]] = row
@@ -76,11 +79,11 @@ class CsvReadModel:
                 for row in rows.values():
                     writer.writerow(row)
 
-    def query(self, aggregate_id: str) -> Optional[Dict[str, str]]:
+    def query(self, aggregate_id: str) -> dict[str, str] | None:
         with self.lock:
             if not os.path.exists(self.filepath):
                 return None
-            with open(self.filepath, "r", newline="", encoding="utf-8") as f:
+            with open(self.filepath, newline="", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     if row[self.key_column] == aggregate_id:

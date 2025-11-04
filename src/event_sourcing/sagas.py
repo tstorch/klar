@@ -1,4 +1,6 @@
-from typing import Callable, List, Any
+from collections.abc import Callable
+from typing import Any
+
 
 class SagaStep:
     def __init__(self, action: Callable[..., Any], compensating_action: Callable[..., Any]):
@@ -7,8 +9,8 @@ class SagaStep:
 
 class Saga:
     def __init__(self):
-        self.steps: List[SagaStep] = []
-        self.completed_steps: List[SagaStep] = []
+        self.steps: list[SagaStep] = []
+        self.completed_steps: list[SagaStep] = []
 
     def add_step(self, action: Callable[..., Any], compensating_action: Callable[..., Any]) -> None:
         self.steps.append(SagaStep(action, compensating_action))

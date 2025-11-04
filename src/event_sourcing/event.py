@@ -1,9 +1,17 @@
 import json
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
+from typing import Any
+
 
 class Event:
-    def __init__(self, event_type: str, aggregate_id: str, data: Dict[str, Any], timestamp: Optional[datetime] = None, version: int = 1):
+    def __init__(
+        self,
+        event_type: str,
+        aggregate_id: str,
+        data: dict[str, Any],
+        timestamp: datetime | None = None,
+        version: int = 1,
+    ):
         self.event_type = event_type
         self.aggregate_id = aggregate_id
         self.data = data

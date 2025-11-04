@@ -1,11 +1,14 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
-from .repository import Repository
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from typing import Any
+
+from .event import Event
 from .event_store import EventStore
+from .read_models import CsvReadModel, JsonReadModel
+from .repository import Repository
 from .snapshot import SnapshotStore
 from .upcaster import Upcaster
-from .read_models import JsonReadModel, CsvReadModel
-from .event import Event
+
 
 class RequestHandler(BaseHTTPRequestHandler):
     event_store: EventStore | None = None
@@ -15,13 +18,13 @@ class RequestHandler(BaseHTTPRequestHandler):
     snapshot_store: SnapshotStore | None = None
     upcaster: Upcaster | None = None
 
-    def _send(self, code: int, val):
+    def _send(self, code: int, val: Any) -> None:
         self.send_response(code)
         self.send_header("Content-type", "application/json")
         self.end_headers()
         self.wfile.write(json.dumps(val).encode("utf-8"))
 
-    def do_POST(self):
+    def do_POST(self) -> None:
         if self.path == "/add":
             length = int(self.headers.get("Content-Length", 0))
             body = self.rfile.read(length)
@@ -34,7 +37,7 @@ class RequestHandler(BaseHTTPRequestHandler):
                 for e in events_raw:
                     events.append(Event(e["event_type"], aggregate_id, e["data"], version=version))
                     version += 1
-                state = {}
+                state: dict[str, Any] = {}
                 assert self.repo is not None
                 assert self.json_rm is not None
                 assert self.csv_rm is not None
@@ -47,8 +50,8 @@ class RequestHandler(BaseHTTPRequestHandler):
         else:
             self._send(404, {"error": "not found"})
 
-    def do_GET(self):
-        from urllib.parse import urlparse, parse_qs
+    def do_GET(self) -> None:
+        from urllib.parse import parse_qs, urlparse
         parsed = urlparse(self.path)
         if parsed.path == "/get":
             params = parse_qs(parsed.query)

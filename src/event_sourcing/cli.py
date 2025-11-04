@@ -1,13 +1,15 @@
 import argparse
 import json
-from .repository import Repository
+from typing import Any
+
+from .event import Event
 from .event_store import EventStore
+from .monitoring import monitor
+from .read_models import CsvReadModel, JsonReadModel
+from .repository import Repository
 from .snapshot import SnapshotStore
 from .upcaster import Upcaster
-from .read_models import JsonReadModel, CsvReadModel
-from .validators import JsonValidator, CsvValidator
-from .monitoring import monitor
-from .event import Event
+
 
 @monitor
 def cli() -> None:
@@ -33,13 +35,13 @@ def cli() -> None:
         if not args.aggregate_id or not args.events:
             print("aggregate_id and events required for add")
             return
-        events_data = json.loads(args.events)
-        events = []
+        events_data: list[dict[str, Any]] = json.loads(args.events)
+        events: list[Event] = []
         version = 1
         for e in events_data:
             events.append(Event(e["event_type"], args.aggregate_id, e["data"], version=version))
             version += 1
-        state = {}
+        state: dict[str, Any] = {}
         repo.save(args.aggregate_id, events, state)
         json_rm.update(args.aggregate_id, state)
         csv_rm.update(args.aggregate_id, state)
@@ -48,8 +50,8 @@ def cli() -> None:
         if not args.aggregate_id:
             print("aggregate_id required for get")
             return
-        state = json_rm.query(args.aggregate_id)
-        print(state if state else "{}")
+    state_opt: dict[str, Any] | None = json_rm.query(args.aggregate_id)
+    print(state_opt if state_opt is not None else "{}")
 
 if __name__ == "__main__":
     cli()
