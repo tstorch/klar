@@ -1,6 +1,6 @@
-# Event Sourcing (Python)
+# klar
 
-Kleine, lehrreiche Event-Sourcing-Komponenten für Python mit strenger Typisierung, Linting und CI.
+Leichtgewichtiges Event-Sourcing-Framework für Python mit strenger Typisierung, Linting und CI.
 
 ## Features
 

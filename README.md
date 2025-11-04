@@ -1,4 +1,4 @@
-# Event Sourcing (Python)
+# klar
 
 <!-- Badges: Ersetze owner/repo passend zu deinem GitHub-Repo -->
 <!-- CI -->
@@ -8,7 +8,7 @@
 <!-- Python Versions -->
 <!-- ![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-blue) -->
 
-Diese Codebasis ist in ein src-basiertes Paket organisiert.
+Ein leichtgewichtiges Framework für Event Sourcing in Python.
 
 ## Struktur
 
@@ -49,11 +49,11 @@ separates requirements.txt angelegt.
 
 ```bash
 # Beispiel: Einfügen
-event-sourcing-cli --command add --aggregate_id A-1 \
+klar --command add --aggregate_id A-1 \
   --events '[{"event_type":"Created","data":{"id":"A-1"}}]'
 
 # Beispiel: Abfragen
-event-sourcing-cli --command get --aggregate_id A-1
+klar --command get --aggregate_id A-1
 ```
 
 ## Beispiel-App

@@ -3,7 +3,7 @@ requires = ["setuptools>=64", "wheel", "setuptools-scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "event-sourcing"
+name = "klar"
 description = "Lightweight event sourcing components"
 readme = "README.md"
 authors = [{ name = "Your Name" }]
@@ -30,7 +30,7 @@ Repository = "https://example.com/repo"
 Issues = "https://example.com/repo/issues"
 
 [project.scripts]
-event-sourcing-cli = "event_sourcing.cli:cli"
+klar = "event_sourcing.cli:cli"
 
 [project.optional-dependencies]
 dev = [

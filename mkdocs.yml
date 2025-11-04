@@ -1,5 +1,5 @@
-site_name: Event Sourcing (Python)
-site_description: Lightweight event sourcing components
+site_name: klar
+site_description: Lightweight event sourcing framework for Python
 theme:
   name: material
 plugins:
