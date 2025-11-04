@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "event-sourcing"
+version = "0.1.0"
+description = "Lightweight event sourcing components"
+readme = "README.md"
+authors = [{ name = "Your Name" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+event-sourcing-cli = "event_sourcing.cli:cli"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["event_sourcing*"]
+exclude = ["tests*"]
