@@ -16,12 +16,26 @@ Diese Codebasis ist in ein src-basiertes Paket organisiert.
 - docs/
   - Platz für Architekturdoku/Notizen
 
-## Installation (optional)
+## Installation
 
 ```bash
 # Im Projektverzeichnis
 pip install -e .
 ```
+
+Alternativ für Entwicklungs-Tools (Pytest, Ruff, Pyright):
+
+```bash
+# Extras direkt installieren
+pip install -e '.[dev]'
+
+# oder über die mitgelieferte Datei
+pip install -r requirements-dev.txt
+```
+
+Hinweis zu requirements.txt: Es gibt keine Laufzeit-Abhängigkeiten außerhalb der Standardbibliothek.
+Alle optionalen Dev-Abhängigkeiten sind im pyproject als Extras ("dev") gepflegt, daher wurde kein
+separates requirements.txt angelegt.
 
 ## CLI
 
@@ -38,6 +52,23 @@ event-sourcing-cli --command get --aggregate_id A-1
 
 ```bash
 python examples/example_app.py
+```
+
+## Makefile-Tasks
+
+```bash
+# Tests (pytest oder unittest, je nach Verfügbarkeit)
+make test
+
+# Linting & Format (Ruff)
+make lint
+make format
+
+# Typechecking (Pyright)
+make typecheck
+
+# Beispiel ausführen
+make example
 ```
 
 ## Hinweise
