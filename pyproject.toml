@@ -14,6 +14,13 @@ license = { text = "MIT" }
 [project.scripts]
 event-sourcing-cli = "event_sourcing.cli:cli"
 
+[project.optional-dependencies]
+dev = [
+	"pytest>=8",
+	"ruff>=0.5",
+	"pyright>=1.1.380",
+]
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
@@ -21,3 +28,7 @@ package-dir = {"" = "src"}
 where = ["src"]
 include = ["event_sourcing*"]
 exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]

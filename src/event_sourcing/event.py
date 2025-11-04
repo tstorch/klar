@@ -1,5 +1,5 @@
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 
 class Event:
@@ -7,7 +7,8 @@ class Event:
         self.event_type = event_type
         self.aggregate_id = aggregate_id
         self.data = data
-        self.timestamp = timestamp or datetime.utcnow()
+        # Always store timezone-aware UTC timestamps
+        self.timestamp = timestamp or datetime.now(timezone.utc)
         self.version = version
 
     def serialize(self) -> str:

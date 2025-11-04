@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test (auto: pytest or unittest)",
+      "type": "shell",
+      "command": "make test",
+      "options": {
+        "env": {"PYTHONPATH": "${workspaceFolder}/src"}
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run example",
+      "type": "shell",
+      "command": "make example",
+      "options": {
+        "env": {"PYTHONPATH": "${workspaceFolder}/src"}
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lint (ruff if available)",
+      "type": "shell",
+      "command": "make lint",
+      "problemMatcher": []
+    },
+    {
+      "label": "Typecheck (pyright if available)",
+      "type": "shell",
+      "command": "make typecheck",
+      "problemMatcher": []
+    }
+  ]
+}

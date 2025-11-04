@@ -8,8 +8,8 @@ class EventStore:
         self.filepath = filepath
         self.lock = Lock()
         if not os.path.exists(self.filepath):
-            with open(self.filepath, 'w', encoding='utf-8') as f:
-                pass
+            # create empty file if missing
+            open(self.filepath, 'w', encoding='utf-8').close()
 
     def append(self, events: List[Event]) -> None:
         with self.lock:
