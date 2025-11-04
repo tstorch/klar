@@ -2,10 +2,18 @@ site_name: Event Sourcing (Python)
 site_description: Lightweight event sourcing components
 theme:
   name: material
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: false
+            docstring_style: google
 nav:
   - Home: index.md
   - Configuration: configuration.md
   - Logging: logging.md
+  - API: api.md
 repo_url: https://github.com/your-org/your-repo
 markdown_extensions:
   - toc:

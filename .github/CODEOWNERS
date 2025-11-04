@@ -1,0 +1,3 @@
+# CODEOWNERS: Erzwinge Reviews durch die Maintainer
+# Ersetze @your-org/maintainers durch euer Team oder einzelne Benutzer
+*       @your-org/maintainers

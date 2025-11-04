@@ -1,5 +1,13 @@
 # Event Sourcing (Python)
 
+<!-- Badges: Ersetze owner/repo passend zu deinem GitHub-Repo -->
+<!-- CI -->
+<!-- ![CI](https://github.com/your-org/your-repo/actions/workflows/ci.yml/badge.svg) -->
+<!-- Docs -->
+<!-- ![Docs](https://img.shields.io/badge/docs-mkdocs--material-blue) -->
+<!-- Python Versions -->
+<!-- ![Python](https://img.shields.io/badge/python-3.10%20|%203.11%20|%203.12%20|%203.13-blue) -->
+
 Diese Codebasis ist in ein src-basiertes Paket organisiert.
 
 ## Struktur

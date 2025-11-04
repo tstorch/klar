@@ -61,7 +61,7 @@ version_scheme = "guess-next-dev"
 local_scheme = "node-and-date"
 
 [tool.pytest.ini_options]
-addopts = "-q --cov=event_sourcing --cov-report=term-missing"
+addopts = "-q --cov=event_sourcing --cov-report=term-missing --cov-fail-under=85"
 testpaths = ["tests"]
 
 [tool.ruff]
@@ -69,7 +69,7 @@ target-version = "py310"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
+select = ["E", "F", "I", "UP", "S"]
 ignore = []
 
 [tool.ruff.format]
