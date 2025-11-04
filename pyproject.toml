@@ -10,6 +10,24 @@ readme = "README.md"
 authors = [{ name = "Your Name" }]
 requires-python = ">=3.10"
 license = { text = "MIT" }
+keywords = ["event-sourcing", "cqrs", "events", "ddd"]
+classifiers = [
+	"Development Status :: 3 - Alpha",
+	"License :: OSI Approved :: MIT License",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3 :: Only",
+	"Programming Language :: Python :: 3.10",
+	"Programming Language :: Python :: 3.11",
+	"Programming Language :: Python :: 3.12",
+	"Programming Language :: Python :: 3.13",
+	"Operating System :: OS Independent",
+	"Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://example.com/"
+Repository = "https://example.com/repo"
+Issues = "https://example.com/repo/issues"
 
 [project.scripts]
 event-sourcing-cli = "event_sourcing.cli:cli"
@@ -17,8 +35,10 @@ event-sourcing-cli = "event_sourcing.cli:cli"
 [project.optional-dependencies]
 dev = [
 	"pytest>=8",
+	"pytest-cov>=5",
 	"ruff>=0.5",
 	"pyright>=1.1.380",
+	"pre-commit>=3.7",
 ]
 
 [tool.setuptools]
@@ -29,8 +49,11 @@ where = ["src"]
 include = ["event_sourcing*"]
 exclude = ["tests*"]
 
+[tool.setuptools.package-data]
+event_sourcing = ["py.typed"]
+
 [tool.pytest.ini_options]
-addopts = "-q"
+addopts = "-q --cov=event_sourcing --cov-report=term-missing"
 testpaths = ["tests"]
 
 [tool.ruff]

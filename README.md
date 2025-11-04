@@ -69,9 +69,13 @@ make typecheck
 
 # Beispiel ausführen
 make example
+
+# Coverage
+make coverage
 ```
 
 ## Hinweise
 
 - Die Root-Dateien bleiben als Wrapper oder werden schrittweise abgebaut.
 - Für IDE-Importe ggf. den src-Pfad als Quellenordner konfigurieren.
+- Pre-commit Hooks: Optional mit `pre-commit install` aktivieren, um Lint/Format lokal zu erzwingen.
