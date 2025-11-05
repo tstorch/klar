@@ -1,14 +1,2 @@
-
-
-class AuthorizationService:
-    def __init__(self, user_roles: dict[str, list[str]]):
-        self.user_roles = user_roles
-
-    def check_permission(self, user: str, action: str) -> bool:
-        roles = self.user_roles.get(user, [])
-        if "admin" in roles:
-            return True
-        if action == "read" and "reader" in roles:
-            return True
-        # Erweiterbar um weitere Rollen/Aktionen
-        return False
+"""Kompatibilitätsshims: Re-Export aus klar.auth."""
+from klar.auth import *  # noqa: F401,F403
