@@ -38,8 +38,12 @@ typecheck:
 
 coverage:
 	@if command -v pytest >/dev/null 2>&1; then \
-		echo "Running pytest with coverage"; \
-		PYTHONPATH=src pytest -q --cov=event_sourcing --cov-report=term-missing; \
+		if python -c "import pytest_cov" >/dev/null 2>&1; then \
+			echo "Running pytest with coverage"; \
+			PYTHONPATH=src pytest -q --cov=klar --cov=event_sourcing --cov-report=term-missing; \
+		else \
+			echo "pytest-cov not installed. Install with: pip install pytest-cov"; \
+		fi; \
 	else \
 		echo "pytest not installed. Install with: pip install pytest pytest-cov"; \
 	fi
