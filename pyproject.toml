@@ -30,7 +30,7 @@ Repository = "https://example.com/repo"
 Issues = "https://example.com/repo/issues"
 
 [project.scripts]
-klar = "event_sourcing.cli:cli"
+klar = "klar.cli:cli"
 
 [project.optional-dependencies]
 dev = [
@@ -49,11 +49,12 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["event_sourcing*"]
+include = ["klar*", "event_sourcing*"]
 exclude = ["tests*"]
 
 [tool.setuptools.package-data]
 event_sourcing = ["py.typed"]
+klar = ["py.typed"]
 
 [tool.setuptools_scm]
 fallback_version = "0.0.0"
